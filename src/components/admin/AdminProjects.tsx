@@ -86,7 +86,7 @@ const AdminProjects = ({ category }: AdminProjectsProps) => {
       description,
       image_url: imageUrl || null,
       video_url: videoUrl || null,
-      detail_content: detailContent,
+      detail_content: JSON.stringify(blocks),
       sort_order: sortOrder,
     };
 
