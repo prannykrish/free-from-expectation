@@ -22,7 +22,7 @@ const AdminProjects = ({ category }: AdminProjectsProps) => {
   const [description, setDescription] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [videoUrl, setVideoUrl] = useState("");
-  const [detailContent, setDetailContent] = useState("");
+  const [blocks, setBlocks] = useState<ContentBlock[]>([]);
   const [sortOrder, setSortOrder] = useState(0);
   const [uploading, setUploading] = useState(false);
   const { toast } = useToast();
