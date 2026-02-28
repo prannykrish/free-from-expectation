@@ -43,7 +43,7 @@ const AdminProjects = ({ category }: AdminProjectsProps) => {
     setDescription("");
     setImageUrl("");
     setVideoUrl("");
-    setDetailContent("");
+    setBlocks([]);
     setSortOrder(0);
     setEditing(null);
   };
