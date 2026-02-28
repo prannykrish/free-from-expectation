@@ -146,8 +146,8 @@ const AdminProjects = ({ category }: AdminProjectsProps) => {
                 <Input type="number" value={sortOrder} onChange={(e) => setSortOrder(Number(e.target.value))} className="rounded-xl bg-card" />
               </div>
               <div className="space-y-2">
-                <Label>Detail Page Content (successes, failures, lessons, stories)</Label>
-                <RichTextEditor content={detailContent} onChange={setDetailContent} />
+                <Label>Detail Page Content (drag blocks to reorder)</Label>
+                <BlockEditor blocks={blocks} onChange={setBlocks} />
               </div>
               <Button onClick={handleSave} className="w-full rounded-xl">
                 {editing ? "Update" : "Create"}
