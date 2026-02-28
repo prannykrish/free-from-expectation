@@ -54,7 +54,12 @@ const AdminProjects = ({ category }: AdminProjectsProps) => {
     setDescription(p.description);
     setImageUrl(p.image_url || "");
     setVideoUrl(p.video_url || "");
-    setDetailContent(p.detail_content || "");
+    try {
+      setBlocks(JSON.parse(p.detail_content || "[]"));
+    } catch {
+      // Legacy HTML content — wrap in a single text block
+      setBlocks(p.detail_content ? [{ id: crypto.randomUUID(), type: "text", content: p.detail_content }] : []);
+    }
     setSortOrder(p.sort_order);
     setOpen(true);
   };
