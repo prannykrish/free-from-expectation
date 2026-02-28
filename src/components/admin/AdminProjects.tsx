@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import RichTextEditor from "@/components/RichTextEditor";
+import BlockEditor, { type ContentBlock } from "@/components/BlockEditor";
 import { useToast } from "@/hooks/use-toast";
 import type { Tables } from "@/integrations/supabase/types";
 
@@ -22,7 +22,7 @@ const AdminProjects = ({ category }: AdminProjectsProps) => {
   const [description, setDescription] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [videoUrl, setVideoUrl] = useState("");
-  const [detailContent, setDetailContent] = useState("");
+  const [blocks, setBlocks] = useState<ContentBlock[]>([]);
   const [sortOrder, setSortOrder] = useState(0);
   const [uploading, setUploading] = useState(false);
   const { toast } = useToast();
@@ -43,7 +43,7 @@ const AdminProjects = ({ category }: AdminProjectsProps) => {
     setDescription("");
     setImageUrl("");
     setVideoUrl("");
-    setDetailContent("");
+    setBlocks([]);
     setSortOrder(0);
     setEditing(null);
   };
@@ -54,7 +54,12 @@ const AdminProjects = ({ category }: AdminProjectsProps) => {
     setDescription(p.description);
     setImageUrl(p.image_url || "");
     setVideoUrl(p.video_url || "");
-    setDetailContent(p.detail_content || "");
+    try {
+      setBlocks(JSON.parse(p.detail_content || "[]"));
+    } catch {
+      // Legacy HTML content — wrap in a single text block
+      setBlocks(p.detail_content ? [{ id: crypto.randomUUID(), type: "text", content: p.detail_content }] : []);
+    }
     setSortOrder(p.sort_order);
     setOpen(true);
   };
@@ -81,7 +86,7 @@ const AdminProjects = ({ category }: AdminProjectsProps) => {
       description,
       image_url: imageUrl || null,
       video_url: videoUrl || null,
-      detail_content: detailContent,
+      detail_content: JSON.stringify(blocks),
       sort_order: sortOrder,
     };
 
@@ -141,8 +146,8 @@ const AdminProjects = ({ category }: AdminProjectsProps) => {
                 <Input type="number" value={sortOrder} onChange={(e) => setSortOrder(Number(e.target.value))} className="rounded-xl bg-card" />
               </div>
               <div className="space-y-2">
-                <Label>Detail Page Content (successes, failures, lessons, stories)</Label>
-                <RichTextEditor content={detailContent} onChange={setDetailContent} />
+                <Label>Detail Page Content (drag blocks to reorder)</Label>
+                <BlockEditor blocks={blocks} onChange={setBlocks} />
               </div>
               <Button onClick={handleSave} className="w-full rounded-xl">
                 {editing ? "Update" : "Create"}
