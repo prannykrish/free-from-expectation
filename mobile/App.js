@@ -8,7 +8,7 @@ import { StatusBar } from "expo-status-bar";
 // The app is a thin native shell around the live web app, so the map, blog,
 // and everything else are exactly what you see on the web.
 // ─────────────────────────────────────────────────────────────────────────────
-const SITE_URL = "https://your-site.lovable.app";
+const SITE_URL = "https://free-from-expectation.vercel.app";
 
 const PAPER = "#e8e1d2";
 const INK = "#1f1d1a";
