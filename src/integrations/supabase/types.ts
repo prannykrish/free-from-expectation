@@ -80,39 +80,81 @@ export type Database = {
         }
         Relationships: []
       }
+      places: {
+        Row: {
+          code: string
+          content: Json
+          created_at: string
+          id: string
+          iso3: string
+          name: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          code: string
+          content?: Json
+          created_at?: string
+          id?: string
+          iso3: string
+          name: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          code?: string
+          content?: Json
+          created_at?: string
+          id?: string
+          iso3?: string
+          name?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       projects: {
         Row: {
           category: string
+          cover_image_url: string | null
           created_at: string
           description: string
           detail_content: string | null
           id: string
           image_url: string | null
+          metadata: Json | null
           sort_order: number
+          subcategory: string | null
           title: string
           updated_at: string
           video_url: string | null
         }
         Insert: {
           category: string
+          cover_image_url?: string | null
           created_at?: string
           description?: string
           detail_content?: string | null
           id?: string
           image_url?: string | null
+          metadata?: Json | null
           sort_order?: number
+          subcategory?: string | null
           title: string
           updated_at?: string
           video_url?: string | null
         }
         Update: {
           category?: string
+          cover_image_url?: string | null
           created_at?: string
           description?: string
           detail_content?: string | null
           id?: string
           image_url?: string | null
+          metadata?: Json | null
           sort_order?: number
+          subcategory?: string | null
           title?: string
           updated_at?: string
           video_url?: string | null

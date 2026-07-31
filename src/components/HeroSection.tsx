@@ -4,41 +4,33 @@ const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="flex min-h-screen items-center justify-center px-4"
+      className="relative flex min-h-screen items-center px-6 md:px-20"
     >
-      <div className="text-center">
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="font-serif text-6xl font-bold tracking-tight text-primary md:text-8xl"
-        >
-          Pranav Krishnan
-        </motion.h1>
+      <div className="max-w-4xl">
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
-          className="mx-auto mt-8 max-w-xl text-lg text-muted-foreground md:text-xl"
-        >
-          I like creating things. Check out some of the things I've done below.
-        </motion.p>
-        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.2 }}
-          className="mt-16"
+          transition={{ duration: 1.2, ease: "easeOut" }}
+          className="mb-8 text-xs uppercase tracking-[0.3em] text-muted-foreground"
         >
-          <button
-            onClick={() => document.getElementById("business")?.scrollIntoView({ behavior: "smooth" })}
-            className="text-muted-foreground transition-colors hover:text-primary"
-            aria-label="Scroll down"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 5v14M5 12l7 7 7-7" />
-            </svg>
-          </button>
-        </motion.div>
+          Film · Music · Writing
+        </motion.p>
+        <motion.h1
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.2, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="font-serif text-5xl font-medium leading-[1.05] tracking-tight text-foreground md:text-7xl lg:text-[7.5rem]"
+        >
+          Etterath Productions.
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.2, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10 max-w-xl font-serif text-xl italic leading-relaxed text-muted-foreground md:text-2xl"
+        >
+          I write, compose, and make films — in pursuit of mastery.
+        </motion.p>
       </div>
     </section>
   );

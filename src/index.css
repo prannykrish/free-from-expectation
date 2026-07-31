@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Lato:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Lato:wght@300;400;500;700&family=JetBrains+Mono:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,200;1,6..72,300;1,6..72,400;1,6..72,500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,45 +6,47 @@
 
 @layer base {
   :root {
-    /* Royal gold on deep red velvet */
-    --background: 0 72% 10%;
-    --foreground: 43 55% 85%;
+    /* Velvet — solid deep crimson (the red that lived in the old gradient),
+       off-white, muted gold. No background gradients. */
+    --background: 0 55% 10%;
+    --foreground: 36 22% 92%;
 
-    --card: 0 65% 13%;
-    --card-foreground: 43 55% 85%;
+    --card: 0 50% 13%;
+    --card-foreground: 36 22% 92%;
 
-    --popover: 0 65% 13%;
-    --popover-foreground: 43 55% 85%;
+    --popover: 0 50% 13%;
+    --popover-foreground: 36 22% 92%;
 
-    --primary: 43 55% 55%;
-    --primary-foreground: 0 72% 8%;
+    /* Primary = muted gold accent (used sparingly) */
+    --primary: 38 30% 68%;
+    --primary-foreground: 0 55% 8%;
 
-    --secondary: 0 50% 18%;
-    --secondary-foreground: 43 55% 85%;
+    --secondary: 0 50% 16%;
+    --secondary-foreground: 36 22% 92%;
 
-    --muted: 0 40% 16%;
-    --muted-foreground: 43 30% 60%;
+    --muted: 0 45% 13%;
+    --muted-foreground: 28 12% 62%;
 
-    --accent: 0 50% 20%;
-    --accent-foreground: 43 55% 85%;
+    --accent: 0 55% 20%;
+    --accent-foreground: 36 22% 92%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 36 22% 95%;
 
-    --border: 0 40% 22%;
-    --input: 0 40% 22%;
-    --ring: 43 55% 55%;
+    --border: 0 45% 17%;
+    --input: 0 45% 17%;
+    --ring: 38 30% 68%;
 
-    --radius: 1rem;
+    --radius: 0.25rem;
 
-    --sidebar-background: 0 65% 11%;
-    --sidebar-foreground: 43 55% 85%;
-    --sidebar-primary: 43 55% 55%;
-    --sidebar-primary-foreground: 0 72% 8%;
-    --sidebar-accent: 0 50% 18%;
-    --sidebar-accent-foreground: 43 55% 85%;
-    --sidebar-border: 0 40% 22%;
-    --sidebar-ring: 43 55% 55%;
+    --sidebar-background: 0 52% 11%;
+    --sidebar-foreground: 36 22% 92%;
+    --sidebar-primary: 38 30% 68%;
+    --sidebar-primary-foreground: 0 55% 8%;
+    --sidebar-accent: 0 50% 16%;
+    --sidebar-accent-foreground: 36 22% 92%;
+    --sidebar-border: 0 45% 17%;
+    --sidebar-ring: 38 30% 68%;
   }
 }
 
@@ -53,13 +55,47 @@
     @apply border-border;
   }
 
+  html, body {
+    min-height: 100%;
+  }
+
+  /* Solid velvet crimson — no gradients. */
   body {
     @apply bg-background text-foreground;
     font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Subtle grain overlay — gives the surface a velvet-paper feel.
+     This is a texture, not a gradient. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.02 0 0 0 0 0.04 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.28;
+    mix-blend-mode: overlay;
+  }
+
+  /* Ensure page content sits above the grain overlay */
+  #root {
+    position: relative;
+    z-index: 2;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background: hsl(0 60% 24%);
+    color: hsl(36 22% 95%);
   }
 }
 
@@ -68,16 +104,62 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar */
+/* Custom scrollbar — narrow, muted */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: hsl(0, 65%, 11%);
+  background: hsl(0 55% 10%);
 }
 ::-webkit-scrollbar-thumb {
-  background: hsl(43, 55%, 55%);
+  background: hsl(0 50% 20%);
   border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(0 55% 26%);
+}
+
+/* Utility: monospace accent for systematic sections (Tech) */
+.font-mono-accent {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   Admin surfaces — shared styles so every admin screen inherits
+   the same velvet + typographic identity as the public site.
+   ============================================================ */
+@layer components {
+  .admin-label {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    @apply text-[0.62rem] font-light uppercase tracking-[0.3em] text-muted-foreground/70;
+  }
+
+  .admin-field {
+    @apply rounded-none border-0 border-b border-border/60 bg-transparent px-0 py-2.5 text-base font-light text-foreground placeholder:text-muted-foreground/40 transition-colors duration-300 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-0;
+  }
+
+  .admin-field-serif {
+    @apply rounded-none border-0 border-b border-border/60 bg-transparent px-0 py-2.5 font-serif text-2xl font-medium text-foreground placeholder:text-muted-foreground/40 transition-colors duration-300 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-0 md:text-3xl;
+  }
+
+  .admin-textarea {
+    @apply rounded-none border-0 border-b border-border/60 bg-transparent px-0 py-2.5 text-base font-light leading-relaxed text-foreground placeholder:text-muted-foreground/40 transition-colors duration-300 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-0;
+    resize: none;
+  }
+
+  .admin-button {
+    @apply inline-flex items-center gap-2 text-[0.68rem] font-light uppercase tracking-[0.28em] text-muted-foreground transition-colors duration-500 hover:text-primary disabled:opacity-40;
+  }
+
+  .admin-button-primary {
+    @apply inline-flex items-center gap-2 text-[0.68rem] font-light uppercase tracking-[0.28em] text-primary underline decoration-primary/30 underline-offset-[6px] transition-all duration-500 hover:decoration-primary disabled:opacity-40;
+  }
+
+  .admin-button-danger {
+    @apply inline-flex items-center gap-2 text-[0.68rem] font-light uppercase tracking-[0.28em] text-muted-foreground/70 transition-colors duration-500 hover:text-destructive;
+  }
 }
 
 /* Rich text editor styles */
@@ -89,19 +171,67 @@ html {
 .tiptap-editor .ProseMirror p {
   margin-bottom: 0.75rem;
 }
-.tiptap-editor .ProseMirror h1 { font-size: 2rem; font-weight: 700; margin-bottom: 1rem; font-family: 'Playfair Display', serif; }
-.tiptap-editor .ProseMirror h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.75rem; font-family: 'Playfair Display', serif; }
-.tiptap-editor .ProseMirror h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; font-family: 'Playfair Display', serif; }
+.tiptap-editor .ProseMirror h1 { font-size: 2rem; font-weight: 500; margin-bottom: 1rem; font-family: 'Playfair Display', serif; }
+.tiptap-editor .ProseMirror h2 { font-size: 1.5rem; font-weight: 500; margin-bottom: 0.75rem; font-family: 'Playfair Display', serif; }
+.tiptap-editor .ProseMirror h3 { font-size: 1.25rem; font-weight: 500; margin-bottom: 0.5rem; font-family: 'Playfair Display', serif; }
 .tiptap-editor .ProseMirror ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
 .tiptap-editor .ProseMirror ol { list-style: decimal; padding-left: 1.5rem; margin-bottom: 0.75rem; }
-.tiptap-editor .ProseMirror blockquote { border-left: 3px solid hsl(43, 55%, 55%); padding-left: 1rem; margin-bottom: 0.75rem; font-style: italic; }
+.tiptap-editor .ProseMirror blockquote { border-left: 2px solid hsl(38 30% 68%); padding-left: 1rem; margin-bottom: 0.75rem; font-style: italic; }
 
 /* Rich text rendered content */
-.rich-text-content h1 { font-size: 2rem; font-weight: 700; margin-bottom: 1rem; font-family: 'Playfair Display', serif; }
-.rich-text-content h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.75rem; font-family: 'Playfair Display', serif; }
-.rich-text-content h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; font-family: 'Playfair Display', serif; }
-.rich-text-content p { margin-bottom: 0.75rem; }
+.rich-text-content h1 { font-size: 2rem; font-weight: 500; margin-bottom: 1rem; font-family: 'Playfair Display', serif; }
+.rich-text-content h2 { font-size: 1.5rem; font-weight: 500; margin-bottom: 0.75rem; font-family: 'Playfair Display', serif; }
+.rich-text-content h3 { font-size: 1.25rem; font-weight: 500; margin-bottom: 0.5rem; font-family: 'Playfair Display', serif; }
+.rich-text-content p { margin-bottom: 1rem; line-height: 1.75; }
 .rich-text-content ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
 .rich-text-content ol { list-style: decimal; padding-left: 1.5rem; margin-bottom: 0.75rem; }
-.rich-text-content blockquote { border-left: 3px solid hsl(43, 55%, 55%); padding-left: 1rem; margin-bottom: 0.75rem; font-style: italic; }
-.rich-text-content img { max-width: 100%; border-radius: 1rem; margin: 1rem 0; }
+.rich-text-content blockquote { border-left: 2px solid hsl(38 30% 68%); padding-left: 1rem; margin-bottom: 0.75rem; font-style: italic; }
+.rich-text-content img { max-width: 100%; margin: 2rem 0; }
+
+/* Paper & Ink prose — overrides the velvet defaults for posts on the new
+   canvas: Newsreader headings, generous spacing, pen-red links/quote rule. */
+.paper-prose.rich-text-content h1,
+.paper-prose.rich-text-content h2,
+.paper-prose.rich-text-content h3 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 400;
+  margin-top: 2.75rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.paper-prose.rich-text-content h2 { font-size: 1.75rem; }
+.paper-prose.rich-text-content p { margin-bottom: 1.5rem; line-height: 1.8; }
+.paper-prose.rich-text-content blockquote {
+  border-left: 2px solid #9C3B2E;
+  padding-left: 1.25rem;
+  margin: 2rem 0;
+  font-size: 1.35rem;
+  line-height: 1.45;
+  font-style: italic;
+}
+.paper-prose.rich-text-content a {
+  color: #9C3B2E;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: opacity 0.4s ease;
+}
+.paper-prose.rich-text-content a:hover { opacity: 0.6; }
+
+/* ── Mobile app polish (PWA / Expo WebView) ─────────────────────────────── */
+html {
+  /* Paper shows behind the iOS overscroll bounce instead of the velvet body. */
+  background-color: #e8e1d2;
+  -webkit-text-size-adjust: 100%;
+}
+/* Sticky Paper & Ink page headers clear the notch when running fullscreen. */
+header.sticky {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+/* Kill the tap-highlight flash on the map + tappable tiles/chips. */
+a,
+button,
+[role="button"],
+.rsm-geography {
+  -webkit-tap-highlight-color: transparent;
+}

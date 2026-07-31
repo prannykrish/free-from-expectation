@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "Free From Expectation",
+    "slug": "free-from-expectation",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "ffe",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#e8e1d2",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#e8e1d2"
+    },
+    "ios": {
+      "bundleIdentifier": "com.pranavkrishnan.freefromexpectation",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.pranavkrishnan.freefromexpectation",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#e8e1d2"
+      }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "5bd99370-9646-4d47-bb85-ae7d4ad285d0"
+      }
+    },
+    "owner": "step-technologies",
+    "plugins": [
+      "expo-asset"
+    ]
+  }
+}

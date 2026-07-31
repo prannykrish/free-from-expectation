@@ -1,10 +1,8 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
+import { useNavigate, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { useNavigate } from "react-router-dom";
 
 const AdminLogin = () => {
   const [email, setEmail] = useState("");
@@ -20,7 +18,6 @@ const AdminLogin = () => {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
 
-      // Check admin role
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error("No user");
 
@@ -35,10 +32,11 @@ const AdminLogin = () => {
       }
 
       navigate("/admin");
-    } catch (err: any) {
+    } catch (err) {
       toast({
-        title: "Login failed",
-        description: err.message || "Invalid credentials.",
+        title: "Entry denied",
+        description:
+          err instanceof Error ? err.message : "Invalid credentials.",
         variant: "destructive",
       });
     } finally {
@@ -47,38 +45,73 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="w-full max-w-sm">
-        <h1 className="mb-8 text-center font-serif text-3xl font-bold text-primary">
-          Admin Login
-        </h1>
-        <form onSubmit={handleLogin} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="rounded-xl bg-card"
-              required
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
-            <Input
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="rounded-xl bg-card"
-              required
-            />
-          </div>
-          <Button type="submit" disabled={loading} className="w-full rounded-xl">
-            {loading ? "Signing in..." : "Sign In"}
-          </Button>
-        </form>
+    <div className="flex min-h-screen flex-col px-6 md:px-20">
+      {/* Top strip — back to site */}
+      <div className="pt-10 md:pt-14">
+        <Link to="/" className="admin-button">
+          ← To the site
+        </Link>
+      </div>
+
+      {/* Centered form */}
+      <div className="flex flex-1 items-center justify-center py-24">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          className="w-full max-w-md"
+        >
+          <p className="mb-5 text-[0.68rem] uppercase tracking-[0.35em] text-primary/80">
+            — Private
+          </p>
+          <h1 className="font-serif text-4xl font-medium leading-[1.1] tracking-tight text-foreground md:text-5xl">
+            The back room.
+          </h1>
+          <p className="mt-5 max-w-sm font-serif text-base italic leading-relaxed text-muted-foreground md:text-lg">
+            Where the archive is kept, shaped, and sometimes pruned.
+          </p>
+
+          <form onSubmit={handleLogin} className="mt-16 space-y-10">
+            <div>
+              <label htmlFor="email" className="admin-label">
+                Email
+              </label>
+              <input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="admin-field mt-2 block w-full"
+                required
+                autoComplete="email"
+              />
+            </div>
+            <div>
+              <label htmlFor="password" className="admin-label">
+                Password
+              </label>
+              <input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="admin-field mt-2 block w-full"
+                required
+                autoComplete="current-password"
+              />
+            </div>
+
+            <div className="pt-4">
+              <button
+                type="submit"
+                disabled={loading}
+                className="admin-button-primary"
+              >
+                {loading ? "Opening…" : "Enter →"}
+              </button>
+            </div>
+          </form>
+        </motion.div>
       </div>
     </div>
   );
