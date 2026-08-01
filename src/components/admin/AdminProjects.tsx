@@ -22,10 +22,12 @@ const AdminProjects = ({ category }: AdminProjectsProps) => {
   const { toast } = useToast();
 
   const load = useCallback(async () => {
+    // Match both shapes: the new top-level category (category = film/music/writing)
+    // AND legacy pieces stored as category = 'creative' with a subcategory.
     const { data } = await supabase
       .from("projects")
       .select("*")
-      .eq("category", category)
+      .or(`category.eq.${category},and(category.eq.creative,subcategory.eq.${category})`)
       .order("sort_order");
     if (data) setProjects(data);
     setLoaded(true);
