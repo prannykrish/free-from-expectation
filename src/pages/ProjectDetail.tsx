@@ -7,7 +7,7 @@ import { parseBlocks } from "@/types/blocks";
 import BlockCanvas from "@/components/blocks/BlockCanvas";
 import PageLoader from "@/components/PageLoader";
 import { findCreateSample } from "@/data/createSamples";
-import { PaperShell, Mark, INK, INK_MUTED, HAIR, EASE } from "@/components/paper";
+import { PaperShell, TopBar, Mark, INK, INK_MUTED, HAIR, EASE } from "@/components/paper";
 
 // Only the fields the project page renders — satisfied by a real `projects`
 // row and by a front-end CreateSample.
@@ -77,14 +77,7 @@ const ProjectDetail = () => {
 
   return (
     <PaperShell>
-      {/* Top bar */}
-      <header className="sticky top-0 z-20 border-b" style={{ background: "#E8E1D2", borderColor: HAIR }}>
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-5 md:px-10">
-          <Link to="/create" className="transition-opacity duration-500 hover:opacity-60">
-            <Mark>← Create</Mark>
-          </Link>
-        </div>
-      </header>
+      <TopBar to="/create" />
 
       <article className="mx-auto max-w-2xl px-6 py-20 md:py-28">
         <motion.div

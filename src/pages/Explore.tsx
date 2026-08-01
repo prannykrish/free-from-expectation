@@ -8,6 +8,7 @@ import { TOTAL_COUNTRIES, type VisitedCountry } from "@/data/visited";
 import { loadVisitedCountries } from "@/data/places";
 import {
   PaperShell,
+  TopBar,
   Reveal,
   Mark,
   INK,
@@ -207,23 +208,14 @@ const Explore = () => {
 
   return (
     <PaperShell>
-      <header className="sticky top-0 z-20 border-b" style={{ background: PAPER, borderColor: HAIR }}>
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-10">
-          <Link to="/" className="transition-opacity duration-500 hover:opacity-60">
-            <Mark>← free from expectation</Mark>
-          </Link>
-        </div>
-      </header>
+      <TopBar />
 
-      <main className="mx-auto max-w-7xl px-6 pb-32 pt-16 md:px-10 md:pt-24">
+      <main className="mx-auto max-w-7xl px-6 pb-32 pt-10 md:px-10 md:pt-14">
         {/* Intro / country header */}
         <Reveal className="mx-auto max-w-4xl">
           {country && countryData ? (
             <>
-              <button onClick={exitCountry} className="transition-opacity duration-500 hover:opacity-60">
-                <Mark>← back to the world</Mark>
-              </button>
-              <h1 className="mt-5 text-4xl font-light leading-[1.08] tracking-[-0.01em] md:text-6xl">
+              <h1 className="text-4xl font-light leading-[1.08] tracking-[-0.01em] md:text-6xl">
                 {countryData.name}
               </h1>
               {countryData.story && countryData.story.length > 0 && (
@@ -240,15 +232,11 @@ const Explore = () => {
             </>
           ) : (
             <>
-              <Mark>Explore · the world</Mark>
-              <h1 className="mt-6 max-w-[18ch] text-4xl font-light leading-[1.08] tracking-[-0.01em] md:text-6xl">
+              <Mark>Explore</Mark>
+              <h1 className="mt-4 max-w-[18ch] text-4xl font-light leading-[1.08] tracking-[-0.01em] md:text-6xl">
                 I'm trying to see the whole world.
               </h1>
-              <p className="mt-7 max-w-[50ch] text-lg font-light leading-relaxed md:text-xl" style={{ color: INK_MUTED }}>
-                Not to collect it. Country by country, the goal is to be{" "}
-                <em className="italic">changed</em> by a place — to let it see me back.
-              </p>
-              <p className="mt-6">
+              <p className="mt-5">
                 <Mark>{countries.length} / {TOTAL_COUNTRIES} countries</Mark>
               </p>
             </>

@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { findJournalSample } from "@/data/journalSamples";
 import PageLoader from "@/components/PageLoader";
-import { PaperShell, Mark, INK, INK_MUTED, HAIR, EASE } from "@/components/paper";
+import { PaperShell, TopBar, Mark, INK, INK_MUTED, HAIR, EASE } from "@/components/paper";
 
 // Only the fields the post page actually renders — satisfied by both a real
 // `blog_posts` row and a front-end JournalSample.
@@ -78,14 +78,7 @@ const BlogPost = () => {
 
   return (
     <PaperShell>
-      {/* Top bar */}
-      <header className="sticky top-0 z-20 border-b" style={{ background: "#E8E1D2", borderColor: HAIR }}>
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-5 md:px-10">
-          <Link to="/journal" className="transition-opacity duration-500 hover:opacity-60">
-            <Mark>← The Journal</Mark>
-          </Link>
-        </div>
-      </header>
+      <TopBar to="/journal" />
 
       <article className="mx-auto max-w-2xl px-6 py-20 md:py-28">
         <motion.div

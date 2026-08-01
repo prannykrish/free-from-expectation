@@ -6,47 +6,46 @@
 
 @layer base {
   :root {
-    /* Velvet — solid deep crimson (the red that lived in the old gradient),
-       off-white, muted gold. No background gradients. */
-    --background: 0 55% 10%;
-    --foreground: 36 22% 92%;
+    /* Paper & Ink — warm paper, soft ink, one pen-red accent. */
+    --background: 41 32% 87%;
+    --foreground: 36 9% 11%;
 
-    --card: 0 50% 13%;
-    --card-foreground: 36 22% 92%;
+    --card: 42 34% 91%;
+    --card-foreground: 36 9% 11%;
 
-    --popover: 0 50% 13%;
-    --popover-foreground: 36 22% 92%;
+    --popover: 42 34% 91%;
+    --popover-foreground: 36 9% 11%;
 
-    /* Primary = muted gold accent (used sparingly) */
-    --primary: 38 30% 68%;
-    --primary-foreground: 0 55% 8%;
+    /* Primary = pen-red accent (used sparingly) */
+    --primary: 8 54% 40%;
+    --primary-foreground: 41 32% 92%;
 
-    --secondary: 0 50% 16%;
-    --secondary-foreground: 36 22% 92%;
+    --secondary: 40 22% 82%;
+    --secondary-foreground: 36 9% 11%;
 
-    --muted: 0 45% 13%;
-    --muted-foreground: 28 12% 62%;
+    --muted: 40 22% 84%;
+    --muted-foreground: 44 11% 40%;
 
-    --accent: 0 55% 20%;
-    --accent-foreground: 36 22% 92%;
+    --accent: 40 24% 82%;
+    --accent-foreground: 36 9% 11%;
 
-    --destructive: 0 72% 50%;
-    --destructive-foreground: 36 22% 95%;
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 41 32% 92%;
 
-    --border: 0 45% 17%;
-    --input: 0 45% 17%;
-    --ring: 38 30% 68%;
+    --border: 40 15% 78%;
+    --input: 40 15% 78%;
+    --ring: 8 54% 40%;
 
-    --radius: 0.25rem;
+    --radius: 0.5rem;
 
-    --sidebar-background: 0 52% 11%;
-    --sidebar-foreground: 36 22% 92%;
-    --sidebar-primary: 38 30% 68%;
-    --sidebar-primary-foreground: 0 55% 8%;
-    --sidebar-accent: 0 50% 16%;
-    --sidebar-accent-foreground: 36 22% 92%;
-    --sidebar-border: 0 45% 17%;
-    --sidebar-ring: 38 30% 68%;
+    --sidebar-background: 41 32% 87%;
+    --sidebar-foreground: 36 9% 11%;
+    --sidebar-primary: 8 54% 40%;
+    --sidebar-primary-foreground: 41 32% 92%;
+    --sidebar-accent: 40 24% 82%;
+    --sidebar-accent-foreground: 36 9% 11%;
+    --sidebar-border: 40 15% 78%;
+    --sidebar-ring: 8 54% 40%;
   }
 }
 
@@ -59,10 +58,9 @@
     min-height: 100%;
   }
 
-  /* Solid velvet crimson — no gradients. */
   body {
     @apply bg-background text-foreground;
-    font-family: 'Lato', sans-serif;
+    font-family: 'Newsreader', Georgia, serif;
     font-weight: 300;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -77,8 +75,7 @@
     pointer-events: none;
     z-index: 1;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.02 0 0 0 0 0.04 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    opacity: 0.28;
-    mix-blend-mode: overlay;
+    opacity: 0;
   }
 
   /* Ensure page content sits above the grain overlay */
@@ -88,14 +85,14 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Newsreader', Georgia, serif;
     font-weight: 500;
     letter-spacing: -0.015em;
   }
 
   ::selection {
-    background: hsl(0 60% 24%);
-    color: hsl(36 22% 95%);
+    background: hsl(8 54% 40% / 0.18);
+    color: hsl(36 9% 11%);
   }
 }
 
@@ -109,14 +106,14 @@ html {
   width: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: hsl(0 55% 10%);
+  background: hsl(41 32% 87%);
 }
 ::-webkit-scrollbar-thumb {
-  background: hsl(0 50% 20%);
+  background: hsl(40 15% 70%);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(0 55% 26%);
+  background: hsl(40 14% 58%);
 }
 
 /* Utility: monospace accent for systematic sections (Tech) */
@@ -171,21 +168,21 @@ html {
 .tiptap-editor .ProseMirror p {
   margin-bottom: 0.75rem;
 }
-.tiptap-editor .ProseMirror h1 { font-size: 2rem; font-weight: 500; margin-bottom: 1rem; font-family: 'Playfair Display', serif; }
-.tiptap-editor .ProseMirror h2 { font-size: 1.5rem; font-weight: 500; margin-bottom: 0.75rem; font-family: 'Playfair Display', serif; }
-.tiptap-editor .ProseMirror h3 { font-size: 1.25rem; font-weight: 500; margin-bottom: 0.5rem; font-family: 'Playfair Display', serif; }
+.tiptap-editor .ProseMirror h1 { font-size: 2rem; font-weight: 500; margin-bottom: 1rem; font-family: 'Newsreader', Georgia, serif; }
+.tiptap-editor .ProseMirror h2 { font-size: 1.5rem; font-weight: 500; margin-bottom: 0.75rem; font-family: 'Newsreader', Georgia, serif; }
+.tiptap-editor .ProseMirror h3 { font-size: 1.25rem; font-weight: 500; margin-bottom: 0.5rem; font-family: 'Newsreader', Georgia, serif; }
 .tiptap-editor .ProseMirror ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
 .tiptap-editor .ProseMirror ol { list-style: decimal; padding-left: 1.5rem; margin-bottom: 0.75rem; }
-.tiptap-editor .ProseMirror blockquote { border-left: 2px solid hsl(38 30% 68%); padding-left: 1rem; margin-bottom: 0.75rem; font-style: italic; }
+.tiptap-editor .ProseMirror blockquote { border-left: 2px solid hsl(8 54% 40%); padding-left: 1rem; margin-bottom: 0.75rem; font-style: italic; }
 
 /* Rich text rendered content */
-.rich-text-content h1 { font-size: 2rem; font-weight: 500; margin-bottom: 1rem; font-family: 'Playfair Display', serif; }
-.rich-text-content h2 { font-size: 1.5rem; font-weight: 500; margin-bottom: 0.75rem; font-family: 'Playfair Display', serif; }
-.rich-text-content h3 { font-size: 1.25rem; font-weight: 500; margin-bottom: 0.5rem; font-family: 'Playfair Display', serif; }
+.rich-text-content h1 { font-size: 2rem; font-weight: 500; margin-bottom: 1rem; font-family: 'Newsreader', Georgia, serif; }
+.rich-text-content h2 { font-size: 1.5rem; font-weight: 500; margin-bottom: 0.75rem; font-family: 'Newsreader', Georgia, serif; }
+.rich-text-content h3 { font-size: 1.25rem; font-weight: 500; margin-bottom: 0.5rem; font-family: 'Newsreader', Georgia, serif; }
 .rich-text-content p { margin-bottom: 1rem; line-height: 1.75; }
 .rich-text-content ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
 .rich-text-content ol { list-style: decimal; padding-left: 1.5rem; margin-bottom: 0.75rem; }
-.rich-text-content blockquote { border-left: 2px solid hsl(38 30% 68%); padding-left: 1rem; margin-bottom: 0.75rem; font-style: italic; }
+.rich-text-content blockquote { border-left: 2px solid hsl(8 54% 40%); padding-left: 1rem; margin-bottom: 0.75rem; font-style: italic; }
 .rich-text-content img { max-width: 100%; margin: 2rem 0; }
 
 /* Paper & Ink prose — overrides the velvet defaults for posts on the new

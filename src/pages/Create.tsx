@@ -5,12 +5,12 @@ import { supabase } from "@/integrations/supabase/client";
 import { CREATE_SAMPLES } from "@/data/createSamples";
 import {
   PaperShell,
+  TopBar,
   Reveal,
   Mark,
   INK,
   INK_MUTED,
   ACCENT,
-  PAPER,
   HAIR,
   EASE,
 } from "@/components/paper";
@@ -262,27 +262,15 @@ const Create = () => {
 
   return (
     <PaperShell>
-      {/* Top bar */}
-      <header className="sticky top-0 z-20 border-b" style={{ background: PAPER, borderColor: HAIR }}>
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5 md:px-10">
-          <Link to="/" className="transition-opacity duration-500 hover:opacity-60">
-            <Mark>← free from expectation</Mark>
-          </Link>
-        </div>
-      </header>
+      <TopBar />
 
-      <main className="mx-auto max-w-5xl px-6 pb-32 pt-16 md:px-10 md:pt-24">
+      <main className="mx-auto max-w-5xl px-6 pb-32 pt-10 md:px-10 md:pt-14">
         {/* Engine intro */}
         <Reveal>
-          <Mark>Create · the engine</Mark>
-          <h1 className="mt-6 max-w-[20ch] text-4xl font-light leading-[1.08] tracking-[-0.01em] md:text-6xl">
+          <Mark>Create</Mark>
+          <h1 className="mt-4 max-w-[20ch] text-4xl font-light leading-[1.08] tracking-[-0.01em] md:text-6xl">
             Learning to tell stories worth telling.
           </h1>
-          <p className="mt-7 max-w-[52ch] text-lg font-light leading-relaxed md:text-xl" style={{ color: INK_MUTED }}>
-            Three forms, one obsession: getting good enough at storytelling that
-            one day I can tell <em className="italic">yours</em>. The work below is
-            me practicing in public — books, films, songs — on the way to mastery.
-          </p>
         </Reveal>
 
         {/* Crafts */}

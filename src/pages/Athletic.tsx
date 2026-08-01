@@ -2,12 +2,12 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   PaperShell,
+  TopBar,
   Reveal,
   Mark,
   INK,
   INK_MUTED,
   ACCENT,
-  PAPER,
   HAIR,
   EASE,
 } from "@/components/paper";
@@ -99,25 +99,15 @@ const Athletic = () => {
 
   return (
     <PaperShell>
-      <header className="sticky top-0 z-20 border-b" style={{ background: PAPER, borderColor: HAIR }}>
-        <div className="mx-auto flex max-w-4xl items-center px-6 py-5 md:px-10">
-          <Link to="/" className="transition-opacity duration-500 hover:opacity-60">
-            <Mark>← free from expectation</Mark>
-          </Link>
-        </div>
-      </header>
+      <TopBar />
 
-      <main className="mx-auto max-w-4xl px-6 pb-32 pt-16 md:px-10 md:pt-24">
+      <main className="mx-auto max-w-4xl px-6 pb-32 pt-10 md:px-10 md:pt-14">
         {/* Intro */}
         <Reveal>
-          <Mark>Athletic · the arena</Mark>
-          <h1 className="mt-6 max-w-[18ch] text-4xl font-light leading-[1.08] tracking-[-0.01em] md:text-6xl">
+          <Mark>Athletic</Mark>
+          <h1 className="mt-4 max-w-[18ch] text-4xl font-light leading-[1.08] tracking-[-0.01em] md:text-6xl">
             How far I've pushed.
           </h1>
-          <p className="mt-7 max-w-[50ch] text-lg font-light leading-relaxed md:text-xl" style={{ color: INK_MUTED }}>
-            Endurance is just storytelling with your body — you find out who you
-            are in the part that hurts.
-          </p>
         </Reveal>
 
         {/* Feats */}

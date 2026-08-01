@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { ChevronLeft } from "lucide-react";
 
 /**
  * Paper & Ink — the shared design kit for the new direction.
@@ -35,6 +37,25 @@ export const PaperShell = ({
   >
     {children}
   </div>
+);
+
+/** App-style sticky top bar with a back chevron (defaults to home). */
+export const TopBar = ({ to = "/" }: { to?: string }) => (
+  <header
+    className="sticky top-0 z-30 border-b"
+    style={{ background: PAPER, borderColor: HAIR }}
+  >
+    <div className="mx-auto flex max-w-5xl items-center px-2 py-2 md:px-6">
+      <Link
+        to={to}
+        aria-label="Back"
+        className="flex h-11 w-11 items-center justify-center rounded-full transition-opacity duration-200 hover:opacity-60 active:opacity-40"
+        style={{ color: INK }}
+      >
+        <ChevronLeft className="h-6 w-6" strokeWidth={1.75} />
+      </Link>
+    </div>
+  </header>
 );
 
 /** Ink-like surfacing: a quiet fade-up, the way a thought arrives. */

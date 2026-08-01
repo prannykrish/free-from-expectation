@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { JOURNAL_SAMPLES } from "@/data/journalSamples";
 import {
   PaperShell,
+  TopBar,
   Reveal,
   Mark,
   INK,
@@ -163,28 +164,14 @@ const Journal = () => {
 
   return (
     <PaperShell>
-      {/* ── Minimal top bar ─────────────────────────────────────────────── */}
-      <header
-        className="sticky top-0 z-20 border-b"
-        style={{ background: PAPER, borderColor: HAIR }}
-      >
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 md:px-10">
-          <Link to="/" className="transition-opacity duration-500 hover:opacity-60">
-            <Mark>← free from expectation</Mark>
-          </Link>
-        </div>
-      </header>
+      <TopBar />
 
-      <main className="mx-auto max-w-6xl px-6 pb-32 pt-16 md:px-10 md:pt-24">
+      <main className="mx-auto max-w-6xl px-6 pb-32 pt-10 md:px-10 md:pt-14">
         {/* ── Title ─────────────────────────────────────────────────────── */}
         <Reveal>
           <h1 className="max-w-[18ch] text-4xl font-light leading-[1.08] tracking-[-0.01em] md:text-6xl">
             What I'm learning, as I go.
           </h1>
-          <p className="mt-6 max-w-[42ch] text-lg font-light italic md:text-xl" style={{ color: INK_MUTED }}>
-            People I've met, things I've researched, realizations on the road —
-            the process behind the stories.
-          </p>
           {usingSamples && (
             <p className="mt-6">
               <Mark>sample layout · your real entries will appear here</Mark>
