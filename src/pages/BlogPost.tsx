@@ -2,12 +2,10 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
-import { findJournalSample } from "@/data/journalSamples";
 import PageLoader from "@/components/PageLoader";
 import { PaperShell, TopBar, Mark, INK, INK_MUTED, HAIR, EASE } from "@/components/paper";
 
-// Only the fields the post page actually renders — satisfied by both a real
-// `blog_posts` row and a front-end JournalSample.
+// Only the fields the post page actually renders.
 type PostView = {
   title: string;
   category: string;
@@ -35,14 +33,6 @@ const BlogPost = () => {
 
   useEffect(() => {
     if (!slug) return;
-
-    // Front-end demo entries resolve without touching the database.
-    const sample = findJournalSample(slug);
-    if (sample) {
-      setPost(sample);
-      setLoading(false);
-      return;
-    }
 
     supabase
       .from("blog_posts")

@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
-import { JOURNAL_SAMPLES } from "@/data/journalSamples";
 import {
   PaperShell,
   TopBar,
@@ -23,8 +22,7 @@ import {
  * (featured story, rounded image cards, topics, search) rendered in Paper &
  * Ink. Photos are welcome here because each one is earned by its story.
  *
- * Reads from the existing `blog_posts` table. When the table is empty it
- * falls back to clearly-labelled sample entries so the layout is visible.
+ * Reads real posts from the `blog_posts` table.
  */
 
 type Entry = {
@@ -35,7 +33,6 @@ type Entry = {
   category: string;
   published_at: string | null;
   cover_image_url: string | null;
-  sample?: boolean;
 };
 
 const formatDate = (iso: string | null | undefined) => {
@@ -49,13 +46,8 @@ const formatDate = (iso: string | null | undefined) => {
   });
 };
 
-// Front-end-only demo entries (full posts live in @/data/journalSamples).
-// They carry real slugs + content, so they're clickable like real posts.
-const SAMPLES: Entry[] = JOURNAL_SAMPLES;
-
-// While building, show the sample entries alongside any real posts so the
-// layout stays full. Flip to false once there's enough real content.
-const PREVIEW_SAMPLES = true;
+// The post pinned to the big featured slot at the top of the journal.
+const FEATURED_SLUG = "my-perspective-values";
 
 /** A rounded image frame — real photo, or a quiet paper-toned placeholder.
  *  Falls back to the placeholder if the image fails to load. */
@@ -113,17 +105,10 @@ const Journal = () => {
           published_at: p.published_at,
           cover_image_url: p.cover_image_url,
         }));
-        const withSamples = PREVIEW_SAMPLES
-          ? [...SAMPLES, ...rows]
-          : rows.length > 0
-            ? rows
-            : SAMPLES;
-        setPosts(withSamples);
+        setPosts(rows);
         setLoaded(true);
       });
   }, []);
-
-  const usingSamples = loaded && posts.some((p) => p.sample);
 
   const topics = useMemo(() => {
     const set = new Set<string>();
@@ -145,9 +130,12 @@ const Journal = () => {
     });
   }, [posts, topic, query]);
 
-  // No filter → first entry is the feature, the rest fill the grid.
-  const featured = !filtering ? filtered[0] : undefined;
-  const grid = featured ? filtered.slice(1) : filtered;
+  // No filter → the "perspective & values" post is featured (falling back to
+  // the most recent if it isn't found); the rest fill the grid.
+  const featured = !filtering
+    ? filtered.find((e) => e.slug === FEATURED_SLUG) ?? filtered[0]
+    : undefined;
+  const grid = featured ? filtered.filter((e) => e.id !== featured.id) : filtered;
 
   const CardInner = ({ entry }: { entry: Entry }) => (
     <>
@@ -172,11 +160,6 @@ const Journal = () => {
           <h1 className="max-w-[18ch] text-4xl font-light leading-[1.08] tracking-[-0.01em] md:text-6xl">
             What I'm learning, as I go.
           </h1>
-          {usingSamples && (
-            <p className="mt-6">
-              <Mark>sample layout · your real entries will appear here</Mark>
-            </p>
-          )}
         </Reveal>
 
         {/* ── Featured story ────────────────────────────────────────────── */}
