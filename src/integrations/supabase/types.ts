@@ -22,6 +22,7 @@ export type Database = {
           created_at: string
           excerpt: string | null
           id: string
+          metadata: Json | null
           published: boolean
           published_at: string | null
           slug: string

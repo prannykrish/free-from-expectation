@@ -3,15 +3,19 @@ import { useParams, useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import PageLoader from "@/components/PageLoader";
+import { parseBlocks } from "@/types/blocks";
+import BlockCanvas from "@/components/blocks/BlockCanvas";
 import { PaperShell, TopBar, Mark, INK, INK_MUTED, HAIR, EASE } from "@/components/paper";
 
 // Only the fields the post page actually renders.
 type PostView = {
   title: string;
   category: string;
+  excerpt: string | null;
   published_at: string | null;
   cover_image_url: string | null;
   content: string;
+  metadata: unknown;
 };
 
 const formatDate = (iso: string | null | undefined) => {
@@ -66,6 +70,8 @@ const BlogPost = () => {
     );
   }
 
+  const blocks = parseBlocks(post.metadata);
+
   return (
     <PaperShell>
       <TopBar to="/journal" />
@@ -80,6 +86,11 @@ const BlogPost = () => {
           <h1 className="mt-5 text-4xl font-light leading-[1.08] tracking-[-0.01em] md:text-5xl">
             {post.title}
           </h1>
+          {post.excerpt && (
+            <p className="mt-5 text-xl font-light italic leading-relaxed md:text-2xl" style={{ color: INK_MUTED }}>
+              {post.excerpt}
+            </p>
+          )}
 
           <div className="mt-7 flex items-center gap-3">
             <Mark>Pranav Krishnan</Mark>
@@ -109,11 +120,15 @@ const BlogPost = () => {
           transition={{ duration: 0.95, delay: 0.2, ease: EASE }}
           className="mt-14 md:mt-16"
         >
-          <div
-            className="paper-prose rich-text-content text-lg font-light leading-relaxed"
-            style={{ color: INK }}
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
+          {blocks.length > 0 ? (
+            <BlockCanvas blocks={blocks} editable={false} />
+          ) : (
+            <div
+              className="paper-prose rich-text-content text-lg font-light leading-relaxed"
+              style={{ color: INK }}
+              dangerouslySetInnerHTML={{ __html: post.content }}
+            />
+          )}
         </motion.div>
       </article>
     </PaperShell>

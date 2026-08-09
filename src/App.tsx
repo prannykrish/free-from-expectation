@@ -16,6 +16,7 @@ import BlogPost from "./pages/BlogPost";
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
 import ProjectEditor from "./pages/ProjectEditor";
+import BlogEditor from "./pages/BlogEditor";
 import ProjectRead from "./pages/ProjectRead";
 import NotFound from "./pages/NotFound";
 
@@ -50,6 +51,7 @@ const App = () => (
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/admin/project/:id/edit" element={<ProjectEditor />} />
+          <Route path="/admin/blog/:id/edit" element={<BlogEditor />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <AccountBubble />

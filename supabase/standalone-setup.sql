@@ -61,6 +61,7 @@ CREATE TABLE public.blog_posts (
   category TEXT NOT NULL DEFAULT 'general',
   published BOOLEAN NOT NULL DEFAULT false,
   published_at TIMESTAMPTZ,
+  metadata JSONB,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );

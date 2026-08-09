@@ -145,6 +145,11 @@ const Journal = () => {
         <h3 className="mt-2 text-xl font-normal leading-snug transition-colors duration-500 group-hover:opacity-70 md:text-2xl">
           {entry.title}
         </h3>
+        {entry.excerpt && (
+          <p className="mt-2 line-clamp-2 text-sm font-light leading-relaxed" style={{ color: INK_MUTED }}>
+            {entry.excerpt}
+          </p>
+        )}
         <Mark className="mt-3 block">{formatDate(entry.published_at)}</Mark>
       </div>
     </>
